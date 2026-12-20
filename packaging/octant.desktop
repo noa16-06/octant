@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Octant
+Comment=Evens out your aim in every direction, with any mouse
+Comment[de]=Gleicht deine Zielgenauigkeit in jede Richtung an, mit jeder Maus
+Exec=octant
+Icon=octant
+Categories=Game;
+Keywords=mouse;aim;sensitivity;gaming;
+StartupWMClass=octant

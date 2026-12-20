@@ -35,7 +35,7 @@ pub enum Request {
     SetGains(Gains),
     SaveCalibration {
         gains: Gains,
-        baseline: Summary,
+        baseline: Box<Summary>,
     },
     TrainerBegin,
     TrainerUseProfile(bool),

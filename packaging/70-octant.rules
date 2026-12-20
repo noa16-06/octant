@@ -1,0 +1,4 @@
+# Lets the person sitting at this computer use Octant without root: read mice
+# (not keyboards) and create the virtual mouse.
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", TAG+="uaccess"
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"

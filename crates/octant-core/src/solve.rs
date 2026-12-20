@@ -107,10 +107,10 @@ pub(crate) mod tests {
         noise: &mut Noise,
     ) -> Vec<Sample> {
         let mut samples = Vec::new();
-        for i in 0..DIRECTIONS {
+        for (i, bias) in bias.iter().enumerate() {
             for _ in 0..per_direction {
                 let angle = centre(i);
-                let reach = bias[i] * (1.0 + 0.08 * noise.next());
+                let reach = bias * (1.0 + 0.08 * noise.next());
                 samples.push(Sample {
                     angle,
                     error: reach * gain_at(gains, angle) - 1.0,

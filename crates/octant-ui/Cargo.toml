@@ -14,3 +14,7 @@ octant-ipc.workspace = true
 
 [dev-dependencies]
 egui_kittest = { version = "0.38.1", features = ["snapshot", "wgpu"] }
+
+[[bin]]
+name = "octant"
+path = "src/main.rs"

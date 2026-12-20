@@ -179,7 +179,7 @@ impl Bridge {
             axes.insert(axis);
         }
         let output = VirtualDevice::builder()
-            .context("cannot open /dev/uinput")?
+            .context("cannot open /dev/uinput; run ./install.sh once to get access")?
             .name(VIRTUAL_NAME)
             .input_id(InputId::new(BusType::BUS_VIRTUAL, 0, 0, 1))
             .with_keys(&keys)?

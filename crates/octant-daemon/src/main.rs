@@ -211,6 +211,10 @@ fn run() -> Result<()> {
         };
         let Some(mouse) = mouse else {
             let reason = match wanted {
+                _ if mice().is_empty() => {
+                    "No mouse may be read yet. Run ./install.sh once, then plug the mouse in again"
+                        .to_owned()
+                }
                 Some(id) => format!("{} is not connected", id.name),
                 None => "Move your mouse so Octant can find it".to_owned(),
             };

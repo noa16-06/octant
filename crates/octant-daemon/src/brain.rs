@@ -352,7 +352,7 @@ impl Brain {
             Request::SaveCalibration { gains, baseline } => {
                 self.finish_session();
                 self.set_gains(gains);
-                self.profile.baseline = Some(baseline);
+                self.profile.baseline = Some(*baseline);
                 self.store.save_profile(&self.profile)?;
             }
             Request::TrainerBegin => {
@@ -458,7 +458,7 @@ mod tests {
         );
         let saved = first.answer(Request::SaveCalibration {
             gains: BIASED,
-            baseline: Summary::default(),
+            baseline: Box::default(),
         });
         assert_eq!(saved, Response::Done);
         let store = Store::at(folder.join("config"), folder.join("data")).unwrap();
