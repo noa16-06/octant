@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/noa16-06/octant"
+
+[workspace.dependencies]
+octant-core = { path = "crates/octant-core" }
+octant-ipc = { path = "crates/octant-ipc" }
+octant-input = { path = "crates/octant-input" }
+anyhow = "1"
+clap = { version = "4.6", features = ["derive"] }
+dirs = "7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+strip = true

@@ -1,0 +1,25 @@
+[package]
+name = "octant-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Background service that applies the Octant profile while you play"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+dirs.workspace = true
+libc = "0.2"
+octant-core.workspace = true
+octant-input.workspace = true
+octant-ipc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[[bin]]
+name = "octantd"
+path = "src/main.rs"
+
+[dev-dependencies]
+evdev = "0.13.2"

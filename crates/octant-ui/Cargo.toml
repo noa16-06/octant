@@ -1,0 +1,16 @@
+[package]
+name = "octant-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Desktop app for Octant: calibration, live stats and profiles"
+
+[dependencies]
+anyhow.workspace = true
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+octant-core.workspace = true
+octant-ipc.workspace = true
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.1", features = ["snapshot", "wgpu"] }

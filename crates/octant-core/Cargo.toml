@@ -1,0 +1,10 @@
+[package]
+name = "octant-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Direction maths, flick detection and tuning for Octant (no I/O)"
+
+[dependencies]
+serde.workspace = true
